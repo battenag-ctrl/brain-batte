@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a3a">
+  <meta name="description" content="Brain Battle — a free quiz challenge for friends.">
+  <title>Brain Battle — Challenge Your Friends</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow">FREE SOCIAL GAME</div>
+      <h1>🧠 BRAIN <span>BATTLE</span></h1>
+      <p>Think fast. Score big. Challenge your friends.</p>
+    </header>
+
+    <section id="setup" class="panel">
+      <h2>Ready for a brain battle?</h2>
+      <p class="muted">10 questions · 100 points each · No sign-up required</p>
+      <label for="playerName">Your name</label>
+      <input id="playerName" maxlength="24" placeholder="Enter your name" value="">
+      <label for="mode">Game mode</label>
+      <select id="mode">
+        <option value="solo">Solo challenge</option>
+        <option value="local">Two players — same device</option>
+      </select>
+      <div id="secondNameWrap" class="hidden">
+        <label for="secondName">Player 2 name</label>
+        <input id="secondName" maxlength="24" placeholder="Friend's name">
+      </div>
+      <button id="startBtn" class="primary">Start playing →</button>
+      <p id="challengeNote" class="challenge-note hidden"></p>
+    </section>
+
+    <section id="game" class="panel hidden" aria-live="polite">
+      <div class="scoreboard">
+        <div class="score-card active" id="scoreCard1">
+          <span id="scoreName1">Player 1</span><strong id="score1">0</strong>
+        </div>
+        <div class="score-card" id="scoreCard2">
+          <span id="scoreName2">Player 2</span><strong id="score2">0</strong>
+        </div>
+      </div>
+      <div class="question-meta">
+        <span id="roundLabel">QUESTION 1 / 10</span>
+        <span id="turnLabel">Your turn</span>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <h2 id="questionText">Question goes here</h2>
+      <div id="answers" class="answers"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <button id="nextBtn" class="primary hidden">Next question →</button>
+      <button id="quitBtn" class="text-button">Quit game</button>
+    </section>
+
+    <section id="results" class="panel hidden">
+      <div class="trophy">🏆</div>
+      <div class="eyebrow">BATTLE COMPLETE</div>
+      <h2 id="winnerText">You did it!</h2>
+      <p id="resultSummary" class="muted"></p>
+      <div id="finalScores" class="final-scores"></div>
+      <div id="challengeResult" class="challenge-note hidden"></div>
+      <button id="shareBtn" class="primary">Share your result ↗</button>
+      <button id="againBtn" class="secondary">Play again</button>
+      <p class="fineprint">Scores are calculated in this browser. This free static version does not store a shared online leaderboard.</p>
+    </section>
+
+    <footer>
+      <span>Brain Battle · Free to play</span>
+      <span>Made for friendly competition</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
