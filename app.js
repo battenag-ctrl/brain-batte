@@ -155,6 +155,19 @@ let players=[], scores=[0,0], round=0, turn=0, order=[], challengeTarget=null, c
 const setup=$("setup"), game=$("game"), results=$("results");
 
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+// Use every question once before any question comes back.
+let seen=[];
+try{const saved=JSON.parse(localStorage.getItem("brainBattleSeen"));if(Array.isArray(saved))seen=saved;}catch(e){}
+function pickQuestions(count){
+ let picked=shuffle(QUESTIONS.filter(q=>!seen.includes(q.q))).slice(0,count);
+ if(picked.length<count){
+  seen=[];
+  picked=picked.concat(shuffle(QUESTIONS.filter(q=>!picked.includes(q))).slice(0,count-picked.length));
+ }
+ seen=seen.concat(picked.map(q=>q.q));
+ try{localStorage.setItem("brainBattleSeen",JSON.stringify(seen));}catch(e){}
+ return picked;
+}
 function show(el){el.classList.remove("hidden");}
 function hide(el){el.classList.add("hidden");}
 function cleanName(value,fallback){return value.trim().slice(0,24)||fallback;}
@@ -168,7 +181,7 @@ $("startBtn").addEventListener("click",()=>{
  const first=cleanName($("playerName").value,"Player 1");
  const local=$("mode").value==="local";
  players=local?[first,cleanName($("secondName").value,"Player 2")]:[first];
- scores=[0,0];round=0;turn=0;order=shuffle(QUESTIONS).slice(0,10);
+ scores=[0,0];round=0;turn=0;order=pickQuestions(10);
  hide(setup);show(game);renderQuestion();
 });
 function renderQuestion(){
